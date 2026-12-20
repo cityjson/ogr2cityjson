@@ -22,6 +22,7 @@ if __name__ == "__main__":
     args.add_argument("input_path", type=str, help="Path to input file")
     args.add_argument("output_path", type=str, help="Path to output CityJSON file")
     args.add_argument("--name-column", type=str, default=None, help="The column to use as city object name")
+    args.add_argument("--lod", type=str, default="2.0", help="Level of detail assigned to generated geometries (default: 2.0)")
     parsed_args = args.parse_args()
 
     gdf = gpd.read_file(parsed_args.input_path)
@@ -60,6 +61,7 @@ if __name__ == "__main__":
             "geometry": [
                 {
                     "type": "MultiSurface",
+                    "lod": parsed_args.lod,
                     "boundaries": boundaries
                 }
             ]
